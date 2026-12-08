@@ -25,7 +25,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2.7">
+  <link rel="stylesheet" href="styles.css?v=2.8">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none">
@@ -53,6 +53,7 @@
       <a class="wordmark" href="./">VELPASSET<span>.</span></a>
       <nav aria-label="Hovedmenu">
         <ul class="nav-links">
+          <li><a href="#pasform">Pasform</a></li>
           <li><a href="#produkter">Produkter</a></li>
           <li><a href="#om">Om os</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -82,7 +83,7 @@
         <section class="card" id="tilmeld" aria-labelledby="tilmeld-titel">
           <div id="form-view">
             <h2 id="tilmeld-titel">Skriv dig op</h2>
-            <p class="sub">Ventelisten får besked 24 timer før alle andre, så du kan bestille først.</p>
+            <p class="sub">Ventelisten får besked 24 timer før alle andre, så du kan bestille først – og er med til at bestemme, hvilke biler vi finder tilbehør til.</p>
             <form id="signup" novalidate>
               <label for="email" class="visually-hidden">Din e-mailadresse</label>
               <div class="input-wrap">
@@ -152,26 +153,27 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="forvent-titel">
+    <section class="section" id="pasform" aria-labelledby="pasform-titel">
       <div class="wrap">
-        <h2 class="rule-title" id="forvent-titel">Hvad kan du forvente?</h2>
-        <ul class="expect">
+        <h2 class="rule-title has-lead" id="pasform-titel">Sådan tjekker vi pasformen</h2>
+        <p class="rule-lead">Uden gætværk: tre ting skal stemme, før noget kommer i butikken.</p>
+        <ol class="expect steps">
           <li>
-            <svg aria-hidden="true"><use href="#i-car" xlink:href="#i-car"></use></svg>
-            <h3>Præcis pasform</h3>
-            <p>Tjekket hos producenten for din model og årgang</p>
+            <span class="step-no" aria-hidden="true">1</span>
+            <h3>Producentens liste</h3>
+            <p>Producenten oplyser præcis, hvilke modeller og årgange varen passer til.</p>
           </li>
           <li>
-            <svg aria-hidden="true"><use href="#i-help" xlink:href="#i-help"></use></svg>
-            <h3>Hjælp til at vælge</h3>
-            <p>Vi spørger ind til udstyr som variabelt bagagerumsgulv</p>
+            <span class="step-no" aria-hidden="true">2</span>
+            <h3>Udstyret i bilen</h3>
+            <p>Vi tjekker det, der ændrer pasformen, fx om bagagerumsgulvet kan stå i to højder.</p>
           </li>
           <li>
-            <svg aria-hidden="true"><use href="#i-bolt" xlink:href="#i-bolt"></use></svg>
-            <h3>Lavet til elbiler</h3>
-            <p>Frunk, gulv og bagagerum</p>
+            <span class="step-no" aria-hidden="true">3</span>
+            <h3>Din bil</h3>
+            <p>Du vælger model og årgang, før du bestiller. Er du i tvivl, så spørg – du får svar, før du betaler.</p>
           </li>
-        </ul>
+        </ol>
       </div>
     </section>
 
@@ -263,6 +265,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=2.7"></script>
+  <script src="app.js?v=2.8"></script>
 </body>
 </html>

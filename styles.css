@@ -215,6 +215,9 @@ select { -webkit-appearance: none; appearance: none; padding-right: 40px; min-he
 .rule-title::before, .rule-title::after { content: ""; flex: 1; height: 1px; background: var(--line-strong); }
 
 .expect { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.rule-title.has-lead { margin-bottom: var(--s3); }
+.rule-lead { text-align: center; color: var(--text-2); max-width: 40rem; margin: 0 auto var(--s7); }
+.step-no { display: block; font-size: 44px; font-weight: 800; line-height: 1; color: var(--accent-ink); margin: 0 0 var(--s3); }
 .expect li { text-align: center; padding: 0 var(--s6); border-right: 1px solid var(--line); }
 .expect li:last-child { border-right: 0; }
 .expect svg { width: 46px; height: 46px; color: var(--text); margin-bottom: var(--s3); }
