@@ -5,8 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privatlivspolitik – Velpasset venteliste</title>
   <meta name="theme-color" content="#0b0e14">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    /* Tema vælges før siden tegnes (ingen blink): gemt valg, ellers enhedens indstilling, ellers mørkt. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("velpasset-tema"); } catch (e) {}
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.setAttribute("data-theme", t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) { m.setAttribute("content", t === "light" ? "#f5f3ee" : "#0b0e14"); }
+    })();
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=2.4">
+  <link rel="stylesheet" href="styles.css?v=2.5">
 </head>
 <body>
   <header class="nav">
@@ -30,7 +44,7 @@
         <li>Hvis du selv vælger at oplyse det: hvilken elbil du kører, dens årgang, og hvilket tilbehør du mangler.</li>
         <li>Tidspunktet for din tilmelding, hvilken version af samtykketeksten der stod ved tilmeldingen, og hvor du kom fra (fx et link, nogen har delt).</li>
       </ul>
-      <p>Vi gemmer ikke din IP-adresse, og siden bruger ingen cookies, ingen sporing og ingen annoncenetværk. Din browser husker kun lokalt, at du har skrevet dig op, så du ikke bliver spurgt igen.</p>
+      <p>Vi gemmer ikke din IP-adresse, og siden bruger ingen cookies, ingen sporing og ingen annoncenetværk. Din browser husker kun lokalt, at du har skrevet dig op, så du ikke bliver spurgt igen, og om du har valgt lyst eller mørkt tema.</p>
 
       <h2>Hvad bruger vi det til?</h2>
       <p>Til at sende dig en mail, når butikken åbner, og når der kommer nyt tilbehør. Oplysningerne om din bil bruger vi til at vælge, hvilke produkter vi skaffer først, og til at skrive til dig, når der kommer noget til din bil. Grundlaget er dit samtykke, som du giver, når du skriver dig op (databeskyttelsesforordningens artikel 6, stk. 1, litra a, og markedsføringslovens § 10).</p>

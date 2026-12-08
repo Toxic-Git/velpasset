@@ -10,7 +10,8 @@
     ENDPOINT: "https://script.google.com/macros/s/AKfycbyCHl4e3D8yWnXdMEdPzkg4WK3oUPZAT37buzdTgoaEnXGgfHdeHw9swxK_wcwnouvS3A/exec",
     CONTACT_EMAIL: "kontakt@velpasset.dk",
     CONSENT_VERSION: "v2-2026-12-08",
-    STORAGE_KEY: "velpasset-venteliste"
+    STORAGE_KEY: "velpasset-venteliste",
+    THEME_KEY: "velpasset-tema" // samme nøgle som scriptet i <head>
   };
 
   /* Alle elbilmærker og -modeller i Danmark, jf. 18_elbilmaerker_dk.md (Tesla med fra D-032).
@@ -361,6 +362,38 @@
     setText("share-status", "Kopiér linket: " + url);
   }
 
+  /* ======= Lyst/mørkt tema ======= */
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
+  function savedTheme() {
+    var t = null;
+    try { t = window.localStorage.getItem(CONFIG.THEME_KEY); } catch (e) { t = null; }
+    return t === "light" || t === "dark" ? t : null;
+  }
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) { meta.setAttribute("content", t === "light" ? "#f5f3ee" : "#0b0e14"); }
+    var btn = $("theme-toggle");
+    if (btn) { btn.setAttribute("aria-label", t === "light" ? "Skift til mørkt tema" : "Skift til lyst tema"); }
+  }
+  function onThemeToggle() {
+    var next = currentTheme() === "light" ? "dark" : "light";
+    applyTheme(next);
+    try { window.localStorage.setItem(CONFIG.THEME_KEY, next); } catch (e) { /* privat browsing: valget gælder kun denne visning */ }
+  }
+  function initTheme() {
+    applyTheme(currentTheme());
+    var btn = $("theme-toggle");
+    if (btn) { btn.addEventListener("click", onThemeToggle); }
+    if (!window.matchMedia) { return; }
+    var mq = window.matchMedia("(prefers-color-scheme: light)");
+    var follow = function () { if (!savedTheme()) { applyTheme(mq.matches ? "light" : "dark"); } };
+    if (mq.addEventListener) { mq.addEventListener("change", follow); }
+    else if (mq.addListener) { mq.addListener(follow); } // Safari før 14
+  }
+
   function restorePrevious() {
     var prev = storageGet();
     if (prev && prev.email) {
@@ -369,6 +402,7 @@
   }
 
   function init() {
+    initTheme();
     buildModelSelect();
     buildYearSelect();
     buildLists();
