@@ -255,6 +255,8 @@ select { -webkit-appearance: none; appearance: none; padding-right: 40px; min-he
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--s7); align-items: start; }
 .about h2 { font-size: 40px; font-weight: 800; line-height: 1.1; margin: 0; }
 .about p { color: var(--text-2); margin: 0 0 var(--s4); max-width: var(--measure); }
+.about em { font-style: italic; color: var(--text); }
+.about .sign { color: var(--text); font-weight: 700; margin-top: var(--s5); }
 
 .faq { max-width: 48rem; margin: 0 auto; }
 .faq details { border-bottom: 1px solid var(--line); }
