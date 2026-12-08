@@ -13,28 +13,67 @@
     STORAGE_KEY: "velpasset-venteliste"
   };
 
-  /* frunk: "ja" = ved åbning. maatter: "undersoges" = vi taler med producenter. */
-  var MODELS = [
-    { id: "vw-id4", brand: "Volkswagen", name: "ID.4 / ID.5", frunk: "ja", maatter: "undersoges" },
-    { id: "skoda-enyaq", brand: "Škoda", name: "Enyaq", frunk: "ja", frunkNote: "til og med 2025", maatter: "undersoges" },
-    { id: "audi-q4", brand: "Audi", name: "Q4 e-tron", frunk: "ja", maatter: "undersoges" },
-    { id: "hyundai-kona", brand: "Hyundai", name: "Kona Electric", frunk: "ja", frunkNote: "1. generation", maatter: "undersoges" },
-    { id: "skoda-elroq", brand: "Škoda", name: "Elroq", frunk: "nej", maatter: "undersoges" },
-    { id: "vw-id3", brand: "Volkswagen", name: "ID.3", frunk: "nej", maatter: "undersoges" },
-    { id: "vw-id7", brand: "Volkswagen", name: "ID.7", frunk: "nej", maatter: "undersoges" },
-    { id: "vw-idbuzz", brand: "Volkswagen", name: "ID. Buzz", frunk: "nej", maatter: "undersoges" },
-    { id: "cupra-born", brand: "Cupra", name: "Born", frunk: "nej", maatter: "undersoges" },
-    { id: "cupra-tavascan", brand: "Cupra", name: "Tavascan", frunk: "nej", maatter: "undersoges" },
-    { id: "volvo-ex30", brand: "Volvo", name: "EX30", frunk: "nej", maatter: "undersoges" },
-    { id: "kia-ev3", brand: "Kia", name: "EV3", frunk: "nej", maatter: "undersoges" },
-    { id: "bmw-ix1", brand: "BMW", name: "iX1", frunk: "nej", maatter: "undersoges" },
-    { id: "renault-5", brand: "Renault", name: "5 E-Tech", frunk: "nej", maatter: "undersoges" },
-    { id: "toyota-bz4x", brand: "Toyota", name: "bZ4X", frunk: "nej", maatter: "undersoges" },
-    { id: "toyota-chr", brand: "Toyota", name: "C-HR+", frunk: "nej", maatter: "undersoges" },
-    { id: "xpeng-g6", brand: "Xpeng", name: "G6", frunk: "nej", maatter: "undersoges" },
-    { id: "mb-cla", brand: "Mercedes-Benz", brandShort: "Mercedes", name: "CLA (elektrisk)", frunk: "nej", maatter: "undersoges" },
-    { id: "mb-glc", brand: "Mercedes-Benz", brandShort: "Mercedes", name: "GLC (elektrisk)", frunk: "nej", maatter: "undersoges" }
+  /* Alle elbilmærker og -modeller i Danmark (ikke Tesla), jf. 18_elbilmaerker_dk.md.
+     Frunk-indsats ved åbning findes kun til modellerne i FRUNK. */
+  var CATALOG = [
+    ["Audi", ["Q4 e-tron", "Q6 e-tron", "A6 e-tron", "Q8 e-tron", "e-tron GT"]],
+    ["BMW", ["iX1", "iX2", "iX3", "i4", "i5", "iX"]],
+    ["BYD", ["Atto 2", "Atto 3", "Dolphin", "Dolphin Surf", "Seal", "Sealion 7"]],
+    ["Citroën", ["ë-C3", "ë-C3 Aircross", "ë-C4 / ë-C4 X"]],
+    ["Cupra", ["Born", "Tavascan"]],
+    ["Dacia", ["Spring"]],
+    ["Fiat", ["500e", "Grande Panda", "600e"]],
+    ["Ford", ["Explorer", "Capri", "Puma Gen-E", "Mustang Mach-E"]],
+    ["Hyundai", ["Kona Electric", "Ioniq 5", "Ioniq 6", "Inster"]],
+    ["Jeep", ["Avenger"]],
+    ["Kia", ["EV3", "EV4", "EV6", "EV9", "Niro EV"]],
+    ["Leapmotor", ["T03", "C10", "B10"]],
+    ["Lexus", ["RZ", "UX 300e"]],
+    ["Lynk & Co", ["02"]],
+    ["Mercedes-Benz", ["EQA", "EQB", "EQE", "CLA (elektrisk)", "GLC (elektrisk)"]],
+    ["MG", ["MG4", "S5", "ZS EV"]],
+    ["Mini", ["Cooper E / SE", "Aceman", "Countryman E"]],
+    ["Nissan", ["Ariya", "Leaf"]],
+    ["Opel", ["Corsa Electric", "Mokka Electric", "Frontera", "Grandland Electric"]],
+    ["Peugeot", ["e-208", "e-2008", "e-308", "e-3008", "e-5008"]],
+    ["Polestar", ["2", "3", "4"]],
+    ["Porsche", ["Taycan", "Macan Electric"]],
+    ["Renault", ["5 E-Tech", "4 E-Tech", "Mégane E-Tech", "Scénic E-Tech"]],
+    ["Škoda", ["Elroq", "Enyaq", "Epiq"]],
+    ["Smart", ["#1", "#3"]],
+    ["Subaru", ["Solterra"]],
+    ["Toyota", ["bZ4X", "C-HR+", "Urban Cruiser"]],
+    ["Volkswagen", ["ID.3", "ID.4 / ID.5", "ID.7", "ID. Buzz", "ID. Polo"]],
+    ["Volvo", ["EX30", "EX40 / EC40", "EX90"]],
+    ["Xpeng", ["G6", "G9"]],
+    ["Zeekr", ["001", "7X"]]
   ];
+  var FRUNK = {
+    "Volkswagen|ID.4 / ID.5": "",
+    "Škoda|Enyaq": "til og med 2025",
+    "Audi|Q4 e-tron": "",
+    "Hyundai|Kona Electric": "1. generation"
+  };
+  var FRUNK_ORDER = ["Volkswagen|ID.4 / ID.5", "Škoda|Enyaq", "Audi|Q4 e-tron", "Hyundai|Kona Electric"];
+  var BRAND_SHORT = { "Mercedes-Benz": "Mercedes" };
+
+  function slug(t) {
+    return t.toLowerCase().replace(/[šš]/g, "s").replace(/ë/g, "e").replace(/é/g, "e").replace(/&/g, "og").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  var MODELS = [];
+  CATALOG.forEach(function (row) {
+    row[1].forEach(function (name) {
+      var key = row[0] + "|" + name;
+      MODELS.push({
+        id: slug(row[0]) + "-" + slug(name),
+        brand: row[0],
+        brandShort: BRAND_SHORT[row[0]] || "",
+        name: name,
+        frunk: Object.prototype.hasOwnProperty.call(FRUNK, key) ? "ja" : "nej",
+        frunkNote: FRUNK[key] || ""
+      });
+    });
+  });
   var OTHER_ID = "anden";
 
   /* ======= Tilstand ======= */
@@ -71,9 +110,7 @@
     if (!sel) { return; }
     var groups = {};
     var order = [];
-    MODELS.slice().sort(function (a, b) {
-      return a.brand === b.brand ? a.name.localeCompare(b.name, "da") : a.brand.localeCompare(b.brand, "da");
-    }).forEach(function (m) {
+    MODELS.forEach(function (m) {
       if (!groups[m.brand]) { groups[m.brand] = document.createElement("optgroup"); groups[m.brand].label = m.brand; order.push(m.brand); }
       var opt = document.createElement("option");
       opt.value = m.id;
@@ -106,11 +143,23 @@
 
   function buildLists() {
     var frunk = $("list-frunk");
-    var maatter = $("list-maatter");
-    MODELS.forEach(function (m) {
-      if (frunk && m.frunk === "ja") { frunk.appendChild(modelItem(m, m.frunkNote)); }
-      if (maatter && m.maatter !== "nej") { maatter.appendChild(modelItem(m, "")); }
-    });
+    var brands = $("list-brands");
+    if (frunk) {
+      FRUNK_ORDER.forEach(function (key) {
+        for (var i = 0; i < MODELS.length; i++) {
+          var m = MODELS[i];
+          if (m.brand + "|" + m.name === key) { frunk.appendChild(modelItem(m, m.frunkNote)); }
+        }
+      });
+    }
+    if (brands) {
+      CATALOG.forEach(function (row) {
+        var li = document.createElement("li");
+        li.setAttribute("data-brand", row[0]);
+        li.textContent = row[0];
+        brands.appendChild(li);
+      });
+    }
   }
 
   function wireContactLinks() {
@@ -119,10 +168,16 @@
   }
 
   function highlight(id) {
+    var m = findModel(id);
     var rows = document.querySelectorAll(".model-list li");
     for (var i = 0; i < rows.length; i++) {
       if (rows[i].getAttribute("data-model") === id) { rows[i].classList.add("is-picked"); }
       else { rows[i].classList.remove("is-picked"); }
+    }
+    var chips = document.querySelectorAll(".brand-list li");
+    for (var j = 0; j < chips.length; j++) {
+      if (m && chips[j].getAttribute("data-brand") === m.brand) { chips[j].classList.add("is-picked"); }
+      else { chips[j].classList.remove("is-picked"); }
     }
   }
 

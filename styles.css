@@ -178,6 +178,9 @@ select { -webkit-appearance: none; appearance: none; padding-right: 40px; min-he
 .model-list .note { margin-left: auto; font-weight: 500; font-size: 13px; color: var(--muted); }
 .model-list.cols { columns: 2 13rem; column-gap: var(--s6); }
 .model-list li.is-picked { color: var(--yellow); }
+.brand-list { list-style: none; margin: 0; padding: var(--s4) 0 0; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: var(--s2); }
+.brand-list li { font-size: 14px; font-weight: 600; color: var(--text-2); border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 6px 10px; }
+.brand-list li.is-picked { color: var(--yellow-ink); background: var(--yellow); border-color: var(--yellow); }
 
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: var(--s7); align-items: start; }
 .about h2 { font-size: 40px; font-weight: 800; line-height: 1.1; margin: 0; }
