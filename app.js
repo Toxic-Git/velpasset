@@ -1,6 +1,6 @@
 /* Velpasset – venteliste v2. Vanilla JS uden byggetrin. Safari-venlig (ingen optional chaining,
    nullish coalescing, replaceAll, structuredClone, Object.hasOwn eller top-level await).
-   Tilmelding = kun e-mail (5 sekunder). Bilmodel spørges der om bagefter, og det er valgfrit. */
+   Tilmelding = kun e-mail (5 sekunder). Bilmodel, årgang og interesser spørges der om bagefter, og det er valgfrit. */
 (function () {
   "use strict";
 
@@ -115,7 +115,7 @@
       if (!groups[m.brand]) { groups[m.brand] = document.createElement("optgroup"); groups[m.brand].label = m.brand; order.push(m.brand); }
       var opt = document.createElement("option");
       opt.value = m.id;
-      opt.textContent = m.name;
+      opt.textContent = (m.brandShort || m.brand) + " " + m.name; // mærket står med, så det lukkede felt ikke kun viser fx "2"
       groups[m.brand].appendChild(opt);
     });
     order.forEach(function (b) { sel.appendChild(groups[b]); });
@@ -123,6 +123,33 @@
     other.value = OTHER_ID;
     other.textContent = "Anden elbil";
     sel.appendChild(other);
+  }
+
+  function buildYearSelect() {
+    var sel = $("year");
+    if (!sel) { return; }
+    var newest = new Date().getFullYear() + 1;
+    for (var y = newest; y >= 2015; y--) {
+      var opt = document.createElement("option");
+      opt.value = String(y);
+      opt.textContent = String(y);
+      sel.appendChild(opt);
+    }
+    ["Ældre", "Ved ikke"].forEach(function (label) {
+      var o = document.createElement("option");
+      o.value = label;
+      o.textContent = label;
+      sel.appendChild(o);
+    });
+  }
+
+  function checkedInterests() {
+    var boxes = document.querySelectorAll('#car-form input[name="interest"]');
+    var out = [];
+    for (var i = 0; i < boxes.length; i++) {
+      if (boxes[i].checked) { out.push(boxes[i].value); }
+    }
+    return out;
   }
 
   function modelItem(m, note) {
@@ -280,19 +307,35 @@
     ev.preventDefault();
     var sel = $("model");
     var other = $("other");
-    if (!sel || !sel.value) { setStatus("car-status", "Vælg en model, eller spring over.", true); return; }
-    var m = findModel(sel.value);
-    var otherText = other && sel.value === OTHER_ID ? other.value.trim() : "";
-    if (sel.value === OTHER_ID && !otherText) { setStatus("car-status", "Skriv, hvilken elbil du kører.", true); return; }
-    var label = m ? modelLabel(m) : "Anden elbil";
-    var payload = { action: "update", email: state.email, token: state.token, model: label, otherModel: otherText };
+    var yearSel = $("year");
+    var model = sel ? sel.value : "";
+    var year = yearSel ? yearSel.value : "";
+    var interests = checkedInterests();
+    if (year && !model) { setStatus("car-status", "Vælg også, hvilken elbil du kører.", true); return; }
+    if (!model && !interests.length) { setStatus("car-status", "Vælg din bil eller det, du mangler – eller spring over.", true); return; }
+    var otherText = other && model === OTHER_ID ? other.value.trim() : "";
+    if (model === OTHER_ID && !otherText) { setStatus("car-status", "Skriv, hvilken elbil du kører.", true); return; }
+    var m = findModel(model);
+    var label = model ? (m ? modelLabel(m) : "Anden elbil") : "";
+    var payload = {
+      action: "update",
+      email: state.email,
+      token: state.token,
+      model: label,
+      otherModel: otherText,
+      year: year,
+      interests: interests.join(", ")
+    };
+    var parts = [];
+    if (label) { parts.push((otherText || label) + (year && year !== "Ved ikke" ? " (" + year + ")" : "")); }
+    if (interests.length) { parts.push(interests.join(", ").toLowerCase()); }
     var btn = $("car-save");
     if (btn) { btn.disabled = true; }
     var p = isDemo() ? fakeResponse({ ok: true }) : post(payload);
     p.then(function (res) {
       if (btn) { btn.disabled = false; }
       if (res && res.ok) {
-        setStatus("car-status", "Tak. Vi har noteret " + (otherText || label) + ".", false);
+        setStatus("car-status", "Tak. Vi har noteret " + parts.join(" og ") + ".", false);
         return;
       }
       setStatus("car-status", "Det blev ikke gemt. Prøv igen.", true);
@@ -305,7 +348,7 @@
   /* ======= Deling ======= */
   function onShare() {
     var url = window.location.origin + window.location.pathname + "?kilde=deling";
-    var data = { title: "Velpasset", text: "Tilbehør, der passer til din elbil. Skriv dig op:", url: url };
+    var data = { title: "Velpasset", text: "Tilbehør til elbiler, tjekket til model og årgang. Skriv dig op:", url: url };
     if (navigator.share) {
       navigator.share(data).catch(function () { /* brugeren lukkede delingen */ });
       return;
@@ -327,6 +370,7 @@
 
   function init() {
     buildModelSelect();
+    buildYearSelect();
     buildLists();
     wireContactLinks();
     var form = $("signup");
@@ -337,6 +381,10 @@
     if (carForm) { carForm.addEventListener("submit", onCarSave); }
     var model = $("model");
     if (model) { model.addEventListener("change", onModelChange); }
+    var yearSel = $("year");
+    if (yearSel) { yearSel.addEventListener("change", function () { setStatus("car-status", "", false); }); }
+    var boxes = document.querySelectorAll('#car-form input[name="interest"]');
+    for (var b = 0; b < boxes.length; b++) { boxes[b].addEventListener("change", function () { setStatus("car-status", "", false); }); }
     var share = $("share");
     if (share) { share.addEventListener("click", onShare); }
     restorePrevious();

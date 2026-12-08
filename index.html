@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Velpasset – tilbehør der passer til din elbil (åbner snart)</title>
-  <meta name="description" content="Dansk webshop med frunk-indsatser, måtter og bagagerumsbakker til ID.4, Enyaq, Q4, Kona, Elroq og flere elbiler. Skriv dig op og få besked, når vi åbner.">
+  <meta name="description" content="Dansk webshop med frunk-indsatser, måtter og bagagerumsbakker til elbiler, med pasform tjekket til din model og årgang. Skriv dig op og få besked 24 timer før alle andre.">
   <meta name="theme-color" content="#0b0e14">
   <meta property="og:title" content="Velpasset – tilbehør der passer til din elbil">
   <meta property="og:description" content="Frunk-indsatser, måtter og bagagerumsbakker til de mest populære elbiler. Skriv dig op.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2.3">
+  <link rel="stylesheet" href="styles.css?v=2.4">
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none">
@@ -23,6 +23,10 @@
     <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.3l2.4 2.4 4.6-4.9"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9.6 9a2.4 2.4 0 1 1 3.4 2.2c-.6.3-1 .8-1 1.4"/><path d="M12 14.6h.01"/></symbol>
+    <symbol id="d-frunk" viewBox="0 0 160 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 26c22-14 114-14 136 0" stroke="currentColor" stroke-width="2"/><path d="M22 34h116l-10 46H32z" stroke="currentColor" stroke-width="2"/><path d="M18 30h124" stroke="currentColor" stroke-width="2"/><path d="M80 34v46" stroke="currentColor" stroke-width="1.4" opacity=".55"/><ellipse cx="54" cy="58" rx="16" ry="8" stroke="var(--yellow)" stroke-width="2"/><ellipse cx="54" cy="58" rx="9" ry="4" stroke="var(--yellow)" stroke-width="2"/><path d="M70 58h4" stroke="var(--yellow)" stroke-width="2"/><rect x="94" y="48" width="26" height="18" rx="3" stroke="currentColor" stroke-width="1.6" opacity=".7"/></symbol>
+    <symbol id="d-maatter" viewBox="0 0 160 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M28 10h38c5 0 8 3 8 8l2 60c0 5-3 8-8 8H30c-5 0-8-3-8-8l-2-58c0-6 3-10 8-10z" stroke="currentColor" stroke-width="2"/><path d="M94 10h38c5 0 8 4 8 10l-2 58c0 5-3 8-8 8H92c-5 0-8-3-8-8l2-60c0-5 3-8 8-8z" stroke="currentColor" stroke-width="2"/><path d="M30 24h34M30 32h34M30 40h34" stroke="currentColor" stroke-width="1.4" opacity=".55"/><path d="M96 24h34M96 32h34M96 40h34" stroke="currentColor" stroke-width="1.4" opacity=".55"/><rect x="32" y="56" width="26" height="18" rx="4" stroke="var(--yellow)" stroke-width="2"/></symbol>
+    <symbol id="d-bakke" viewBox="0 0 160 96" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30h140l-14 54H24z" stroke="currentColor" stroke-width="2"/><path d="M22 38h116l-10 38H32z" stroke="currentColor" stroke-width="1.6" opacity=".7"/><path d="M50 40l-6 34M80 40v34M110 40l6 34" stroke="currentColor" stroke-width="1.4" opacity=".55"/><path d="M10 30v-8M150 30v-8" stroke="var(--yellow)" stroke-width="2"/><path d="M4 22h12M144 22h12" stroke="var(--yellow)" stroke-width="2"/></symbol>
     <symbol id="i-dk" viewBox="0 0 37 28"><rect width="37" height="28" rx="3" fill="#c8102e"/><rect x="12" width="4" height="28" fill="#fff"/><rect y="12" width="37" height="4" fill="#fff"/></symbol>
   </svg>
 
@@ -49,14 +53,14 @@
       <div class="wrap">
         <div class="hero-copy">
           <p class="badge">Venteliste</p>
-          <h1>Tilbehør, der passer til netop <span class="accent">din elbil.</span></h1>
-          <p class="lead">Vi åbner snart en dansk webshop med frunk-indsatser, måtter og bagagerumsbakker til de mest populære elbiler. Skriv dig op på ventelisten, og vær blandt de første, der får besked.</p>
+          <h1>Slut med <span class="nowrap">tilbehør, der</span> <span class="accent">næsten passer.</span></h1>
+          <p class="lead">Vi åbner snart en dansk webshop for elbiler. Før vi sælger noget, tjekker vi hos producenten, at det passer til din model og årgang. Først kommer frunk-indsatser, derefter måtter og bagagerumsbakker.</p>
         </div>
 
         <section class="card" id="tilmeld" aria-labelledby="tilmeld-titel">
           <div id="form-view">
             <h2 id="tilmeld-titel">Skriv dig op</h2>
-            <p class="sub">Få besked, når vi åbner, og vær blandt de første til at få adgang til vores produkter.</p>
+            <p class="sub">Ventelisten får besked 24 timer før alle andre, så du kan bestille først.</p>
             <form id="signup" novalidate>
               <label for="email" class="visually-hidden">Din e-mailadresse</label>
               <div class="input-wrap">
@@ -86,18 +90,28 @@
             <p id="done-text">Vi skriver til dig, når vi åbner.</p>
 
             <form id="car-form" class="extra" novalidate hidden>
-              <label for="model">Hvilken elbil kører du? (valgfrit)</label>
-              <p class="hint">Så kan vi give besked, når der kommer noget til netop din bil.</p>
-              <div class="extra-row">
-                <select id="model" name="model">
-                  <option value="">Vælg model</option>
-                </select>
-                <button type="submit" class="btn-ghost" id="car-save">Gem</button>
-              </div>
+              <p class="extra-title">Fortæl os om din bil <span>(valgfrit)</span></p>
+              <p class="hint">Så ved vi, hvad vi skal finde først, og kan give besked, når der kommer noget til netop din bil.</p>
+              <label for="model" class="visually-hidden">Hvilken elbil kører du?</label>
+              <select id="model" name="model">
+                <option value="">Hvilken elbil kører du?</option>
+              </select>
               <div id="other-wrap" hidden>
                 <label for="other" class="visually-hidden">Hvilken elbil?</label>
                 <input type="text" id="other" name="other" maxlength="80" autocomplete="off" placeholder="Hvilken elbil? Fx Peugeot e-2008">
               </div>
+              <label for="year" class="visually-hidden">Årgang</label>
+              <select id="year" name="year">
+                <option value="">Årgang</option>
+              </select>
+              <div class="interests" role="group" aria-labelledby="interests-label">
+                <p class="interests-label" id="interests-label">Hvad mangler du?</p>
+                <label class="chip"><input type="checkbox" name="interest" value="Frunk-indsats"><span>Frunk-indsats</span></label>
+                <label class="chip"><input type="checkbox" name="interest" value="Gulvmåtter"><span>Gulvmåtter</span></label>
+                <label class="chip"><input type="checkbox" name="interest" value="Bagagerumsbakke"><span>Bagagerumsbakke</span></label>
+                <label class="chip"><input type="checkbox" name="interest" value="Andet tilbehør"><span>Andet tilbehør</span></label>
+              </div>
+              <button type="submit" class="btn-ghost btn-block" id="car-save">Gem</button>
               <p class="form-status" id="car-status" role="status" aria-live="polite"></p>
             </form>
 
@@ -110,7 +124,7 @@
 
         <ul class="trust" aria-label="Det kan du regne med">
           <li><svg aria-hidden="true"><use href="#i-car" xlink:href="#i-car"></use></svg>Præcis pasform</li>
-          <li><svg aria-hidden="true"><use href="#i-return" xlink:href="#i-return"></use></svg>14 dages returret</li>
+          <li><svg aria-hidden="true"><use href="#i-help" xlink:href="#i-help"></use></svg>Hjælp til at vælge rigtigt</li>
           <li><svg aria-hidden="true" viewBox="0 0 37 28"><use href="#i-dk" xlink:href="#i-dk"></use></svg>Dansk webshop</li>
         </ul>
       </div>
@@ -123,12 +137,12 @@
           <li>
             <svg aria-hidden="true"><use href="#i-car" xlink:href="#i-car"></use></svg>
             <h3>Præcis pasform</h3>
-            <p>Tilpasset model og årgang</p>
+            <p>Tjekket hos producenten for din model og årgang</p>
           </li>
           <li>
-            <svg aria-hidden="true"><use href="#i-shield" xlink:href="#i-shield"></use></svg>
-            <h3>Testet før salg</h3>
-            <p>Kun produkter, vi selv har tjekket</p>
+            <svg aria-hidden="true"><use href="#i-help" xlink:href="#i-help"></use></svg>
+            <h3>Hjælp til at vælge</h3>
+            <p>Vi spørger ind til udstyr som variabelt bagagerumsgulv</p>
           </li>
           <li>
             <svg aria-hidden="true"><use href="#i-bolt" xlink:href="#i-bolt"></use></svg>
@@ -143,21 +157,32 @@
       <div class="wrap">
         <div class="section-intro">
           <h2 id="produkter-titel">Det kommer først</h2>
-          <p>Vi starter med frunk-indsatser og udvider med måtter og bagagerumsbakker til så mange elbilmærker som muligt, efterhånden som vi har tjekket pasformen hos producenterne.</p>
+          <p>Frunk-indsatserne er klar til fire modeller. Måtter og bagagerumsbakker kommer model for model, når pasformen er bekræftet hos producenten.</p>
         </div>
         <div class="products">
           <article class="product">
+            <svg class="product-art" role="img" aria-label="Tegning af en frunk-indsats med ladekabel"><use href="#d-frunk" xlink:href="#d-frunk"></use></svg>
             <span class="status status-ja">Ved åbning</span>
             <h3>Frunk-indsats</h3>
             <p>Fast plads til ladekablet under motorhjelmen, så bagagerummet bliver fri. Forventet pris under 900 kr. inklusive levering.</p>
             <ul class="model-list" id="list-frunk"></ul>
           </article>
           <article class="product">
+            <svg class="product-art" role="img" aria-label="Tegning af to gulvmåtter"><use href="#d-maatter" xlink:href="#d-maatter"></use></svg>
             <span class="status status-undersoges">Undersøges</span>
-            <h3>Måtter og bagagerumsbakker</h3>
-            <p>Vi taler med producenterne og tjekker pasformen for hver model og årgang, før noget kommer i butikken. Vi undersøger lige nu disse mærker:</p>
-            <ul class="brand-list" id="list-brands"></ul>
+            <h3>Gulvmåtter</h3>
+            <p>Måttesæt, der dækker gulvet foran og bagi. De kommer først i butikken, når producenten har bekræftet, at de passer til din årgang.</p>
           </article>
+          <article class="product">
+            <svg class="product-art" role="img" aria-label="Tegning af en bagagerumsbakke med høj kant"><use href="#d-bakke" xlink:href="#d-bakke"></use></svg>
+            <span class="status status-undersoges">Undersøges</span>
+            <h3>Bagagerumsbakker</h3>
+            <p>Bakke med høj kant, der holder vand, sne og snavs væk. Mange elbiler har et gulv, der kan stå i to højder, så bakken skal passe til netop dit gulv.</p>
+          </article>
+        </div>
+        <div class="brands-block">
+          <h3>Mærker, vi undersøger lige nu</h3>
+          <ul class="brand-list" id="list-brands"></ul>
         </div>
       </div>
     </section>
@@ -167,7 +192,7 @@
         <h2 id="om-titel">Om Velpasset</h2>
         <div>
           <p>Velpasset er en lille dansk webshop under opbygning. Vi finder tilbehør, der passer præcist, til alle elbiler – og vi starter med dem, hvor det er sværest at finde: ID.4, Enyaq, Q4, Kona, Elroq og de andre.</p>
-          <p>Vi sælger kun produkter, vi har tjekket pasform og kvalitet på, og vi hjælper dig med at vælge den rigtige variant til din bil.</p>
+          <p>Vi sælger kun produkter, hvor producenten har bekræftet pasformen til din model og årgang, og vi hjælper dig med at vælge den rigtige variant, før du bestiller.</p>
         </div>
       </div>
     </section>
@@ -215,6 +240,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=2.3"></script>
+  <script src="app.js?v=2.4"></script>
 </body>
 </html>
