@@ -36,7 +36,6 @@
   --glow-2: #161b25;
   --glow-m1: #262d3b;
   --glow-m2: #141922;
-  --mark: transparent;        /* overstregning bag guld-ordet i overskriften (kun lyst tema) */
 
   --font: "Manrope", "Helvetica Neue", Arial, sans-serif;
 
@@ -49,7 +48,7 @@
   color-scheme: dark;
 }
 
-/* Lyst tema: varmt papir, navy tekst, mørkere guld til tekst (kontrast mindst 4,5:1) */
+/* Lyst tema: varmt papir, navy tekst, mørkere guld til tekst og til "næsten passer." (kontrast mindst 4,5:1) */
 :root[data-theme="light"] {
   --bg: #f5f3ee;
   --bg-2: #ece9e2;
@@ -75,7 +74,6 @@
   --glow-2: #f8f6f1;
   --glow-m1: #ffffff;
   --glow-m2: #f8f6f1;
-  --mark: var(--yellow);
   color-scheme: light;
 }
 
@@ -134,8 +132,6 @@ svg { flex: 0 0 auto; }
 .badge::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--yellow); }
 h1 { font-weight: 800; font-size: 72px; line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 var(--s5); }
 h1 .accent { color: var(--accent-ink); display: block; }
-h1 .accent span { background-image: linear-gradient(transparent 64%, var(--mark) 64%, var(--mark) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-:root[data-theme="light"] h1 .accent { color: var(--text); }
 .lead { font-size: 21px; line-height: 1.55; color: var(--text-2); max-width: 32rem; margin: 0 0 var(--s6); }
 
 .trust { display: flex; flex-wrap: nowrap; list-style: none; margin: 0; padding: var(--s5) 0 0; border-top: 1px solid var(--line); }
