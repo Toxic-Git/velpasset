@@ -13,7 +13,7 @@
     STORAGE_KEY: "velpasset-venteliste"
   };
 
-  /* Alle elbilmærker og -modeller i Danmark (ikke Tesla), jf. 18_elbilmaerker_dk.md.
+  /* Alle elbilmærker og -modeller i Danmark, jf. 18_elbilmaerker_dk.md (Tesla med fra D-032).
      Frunk-indsats ved åbning findes kun til modellerne i FRUNK. */
   var CATALOG = [
     ["Audi", ["Q4 e-tron", "Q6 e-tron", "A6 e-tron", "Q8 e-tron", "e-tron GT"]],
@@ -42,6 +42,7 @@
     ["Škoda", ["Elroq", "Enyaq", "Epiq"]],
     ["Smart", ["#1", "#3"]],
     ["Subaru", ["Solterra"]],
+    ["Tesla", ["Model 3", "Model Y", "Model S", "Model X"]],
     ["Toyota", ["bZ4X", "C-HR+", "Urban Cruiser"]],
     ["Volkswagen", ["ID.3", "ID.4 / ID.5", "ID.7", "ID. Buzz", "ID. Polo"]],
     ["Volvo", ["EX30", "EX40 / EC40", "EX90"]],
