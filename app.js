@@ -8,7 +8,7 @@
   var CONFIG = {
     // URL fra Google Apps Script (Implementer > Webapp). Tom = tilmelding er ikke åbnet endnu.
     ENDPOINT: "https://script.google.com/macros/s/AKfycbyCHl4e3D8yWnXdMEdPzkg4WK3oUPZAT37buzdTgoaEnXGgfHdeHw9swxK_wcwnouvS3A/exec",
-    CONTACT_EMAIL: "kontakt@velpasset.dk",
+    CONTACT_EMAIL: "wilenoliver3@gmail.com",
     CONSENT_VERSION: "v2-2026-12-08",
     STORAGE_KEY: "velpasset-venteliste",
     THEME_KEY: "velpasset-tema" // samme nøgle som scriptet i <head>
