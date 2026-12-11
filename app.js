@@ -414,7 +414,11 @@
     var carForm = $("car-form");
     if (carForm) { carForm.addEventListener("submit", onCarSave); }
     var model = $("model");
-    if (model) { model.addEventListener("change", onModelChange); }
+    if (model) {
+      model.addEventListener("change", onModelChange);
+      var pre = getParam("model"); // modelsiderne linker med ?model=<id>, så bilen er valgt på forhånd
+      if (pre && findModel(pre)) { model.value = pre; onModelChange(); }
+    }
     var yearSel = $("year");
     if (yearSel) { yearSel.addEventListener("change", function () { setStatus("car-status", "", false); }); }
     var boxes = document.querySelectorAll('#car-form input[name="interest"]');

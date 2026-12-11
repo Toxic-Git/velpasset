@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://toxic-git.github.io/velpasset/sitemap.xml

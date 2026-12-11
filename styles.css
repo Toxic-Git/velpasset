@@ -291,6 +291,29 @@ select { -webkit-appearance: none; appearance: none; padding-right: 40px; min-he
 .doc p, .doc li { color: var(--text-2); }
 .doc .meta { color: var(--muted); font-size: 14px; margin: 0 0 var(--s3); }
 
+/* ---------- Modelsider (frunk pr. model) ---------- */
+.doc .meta a { color: var(--muted); }
+.doc-lead { font-size: 19px; color: var(--text); margin: var(--s4) 0; }
+.doc-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); font-size: 15px; }
+.fit-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.fit { width: 100%; border-collapse: collapse; font-size: 15px; }
+.fit th, .fit td { text-align: left; padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); vertical-align: middle; }
+.fit thead th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+.fit tbody tr:last-child th, .fit tbody tr:last-child td { border-bottom: 0; }
+.fit tbody th { color: var(--text); font-weight: 600; }
+.fit td { color: var(--text-2); white-space: nowrap; }
+.fit-note { font-size: 15px; }
+.status-nej { color: var(--muted); }
+.status-nej::before { border: 1.5px solid var(--muted); border-radius: 2px; width: 7px; height: 7px; }
+.check { padding-left: 1.3em; }
+.check li { margin: 0 0 var(--s3); padding-left: var(--s1); }
+.cta-box { margin: var(--s7) 0; padding: var(--s5) var(--s6); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--bg-2); }
+.cta-box h2 { margin-top: 0; }
+.btn-link { display: inline-flex; width: auto; padding: 0 var(--s6); text-decoration: none; }
+.btn-link:hover { color: var(--yellow-ink); }
+.model-links { padding-left: 1.1em; }
+.model-links li { margin: 0 0 var(--s2); }
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1080px) {
   h1 { font-size: 58px; }
@@ -326,6 +349,11 @@ select { -webkit-appearance: none; appearance: none; padding-right: 40px; min-he
   .section { padding: var(--s7) 0; }
   .section-intro h2, .about h2 { font-size: 32px; }
   .rule-title { font-size: 21px; gap: var(--s3); }
+  .doc { padding: var(--s7) 0; }
+  .doc h1 { font-size: 36px; }
+  .doc-lead { font-size: 18px; }
+  .cta-box { padding: var(--s5); }
+  .fit td { white-space: normal; }
 }
 @media (max-width: 420px) {
   h1 { font-size: 38px; }
@@ -336,5 +364,13 @@ select { -webkit-appearance: none; appearance: none; padding-right: 40px; min-he
   .trust { flex-direction: column; gap: var(--s3); }
   .trust li { border-right: 0; margin-right: 0; padding-right: 0; }
   .product { padding: var(--s5); }
+  .doc h1 { font-size: 31px; }
+  /* Pasformstabellen stables pr. bil på smalle telefoner */
+  .fit thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .fit, .fit tbody, .fit tr { display: block; }
+  .fit tr { padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); }
+  .fit tbody tr:last-child { border-bottom: 0; }
+  .fit th, .fit td { display: block; padding: 0; border: 0; }
+  .fit td { margin-top: var(--s2); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
